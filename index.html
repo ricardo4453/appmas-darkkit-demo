@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Appmas · Darkkit — Phase 1 Interactive Prototype</title>
+<meta name="description" content="Interactive prototype of the Appmas / Darkkit real-time delivery platform: 5 connected roles, capacity engine, dual inventory, hybrid thermal printing and driver cash control.">
+<meta name="theme-color" content="#0d0b09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23e8b04a'/><text x='50%' y='58%' text-anchor='middle' font-family='Georgia' font-size='38' font-weight='700' fill='%230d0b09' dominant-baseline='middle'>a</text></svg>">
+</head>
+<body>
+
+<!-- ============ INTRO LOADER ============ -->
+<div class="loader" id="loader">
+  <div class="loader__word"><span>D</span><span>a</span><span>r</span><span>k</span><span>k</span><span>i</span><span>t</span></div>
+  <div class="loader__bar"><i></i></div>
+  <p class="loader__sub">Appmas · Phase 1 prototype</p>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__logo" data-brand-wrap><span class="logo-dot"></span><span data-brand>Appmas</span><em>× Darkkit</em></a>
+  <nav class="nav__links">
+    <a href="#roles">Roles</a>
+    <a href="#customer">Customer</a>
+    <a href="#inventory">Inventory</a>
+    <a href="#kitchen">Kitchen</a>
+    <a href="#driver">Driver</a>
+    <a href="#manager">Manager</a>
+    <a href="#admin">Admin</a>
+    <a href="#plan">Plan</a>
+  </nav>
+  <a href="#plan" class="btn btn--sm btn--gold nav__cta">Phase 1 · 15 days</a>
+  <button class="nav__burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+</header>
+<div class="mnav" id="mnav">
+  <a href="#roles">Roles</a><a href="#customer">Customer</a><a href="#inventory">Inventory</a><a href="#kitchen">Kitchen</a><a href="#driver">Driver</a><a href="#manager">Manager</a><a href="#admin">Admin</a><a href="#plan">Plan</a>
+</div>
+
+<!-- ============ SIM CLOCK ============ -->
+<div class="clock" id="clock">
+  <div class="clock__face">
+    <span class="clock__label">Lima time (simulated)</span>
+    <strong class="clock__time" id="clockTime">10:30</strong>
+    <span class="clock__mode" id="clockMode">Scheduled</span>
+  </div>
+  <input type="range" id="clockRange" min="360" max="1140" step="15" value="630" aria-label="Simulated time">
+  <button class="clock__play" id="clockPlay" aria-label="Play time">▶</button>
+</div>
+
+<!-- ============ TOASTS ============ -->
+<div class="toasts" id="toasts"></div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero__media">
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/video/hero.jpg">
+      <source src="assets/video/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero__shade"></div>
+  </div>
+  <div class="hero__letterbox hero__letterbox--t"></div>
+  <div class="hero__letterbox hero__letterbox--b"></div>
+
+  <div class="hero__content wrap">
+    <p class="eyebrow hero__eyebrow"><span class="pulse"></span> Live prototype · Lima, Perú · Pilot branch</p>
+    <h1 class="hero__title">
+      <span class="line"><span>Lunch,</span></span>
+      <span class="line"><span><em>orchestrated</em></span></span>
+      <span class="line"><span>in real time.</span></span>
+    </h1>
+    <div class="hero__bottom">
+      <p class="hero__lede">Phase 1 operational MVP for <b>Darkkit</b>: five connected roles, one live backbone. Built to grow from <b>45</b> to <b>200</b> orders a day, then into the multi-branch <b data-brand>Appmas</b> marketplace without rebuilding.</p>
+      <div class="hero__ctas">
+        <a href="#customer" class="btn btn--gold magnetic">Try the live demo <span>↓</span></a>
+        <a href="#roles" class="btn btn--ghost magnetic">See the 5 roles</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__stats wrap">
+    <div><b class="count" data-to="200">0</b><span>orders / day capacity</span></div>
+    <div><b class="count" data-to="5">0</b><span>real-time roles</span></div>
+    <div><b><span class="count" data-to="100">0</span>%</b><span>configurable, zero hard-coding</span></div>
+    <div><b class="count" data-to="15">0</b><span>days to Phase 1</span></div>
+  </div>
+  <a href="#intro" class="hero__scroll" aria-label="Scroll"><span></span></a>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<section class="marquee" aria-hidden="true">
+  <div class="marquee__track" id="marquee"></div>
+</section>
+
+<!-- ============ INTRO / MANIFESTO ============ -->
+<section class="intro wrap" id="intro">
+  <p class="eyebrow">01 — The idea</p>
+  <h2 class="manifesto reveal-words">One order touches <em>five</em> screens. Customer, kitchen, rider, manager and owner see the <em>same truth</em>, at the <em>same second</em>. No double-selling the last fillet, no overbooked slot, no lost ticket, no cash gaps at closing.</h2>
+  <div class="intro__grid">
+    <figure class="intro__img intro__img--a parallax" data-speed="-8"><img src="https://images.unsplash.com/photo-1531968455001-5c5272a41129?w=1100&q=75&auto=format" alt="Lima coastline, Miraflores" loading="lazy"><figcaption>Lima · pilot branch</figcaption></figure>
+    <figure class="intro__img intro__img--b parallax" data-speed="10"><img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=900&q=75&auto=format" alt="Home-style lunch plate" loading="lazy"><figcaption>Daily lunch menu</figcaption></figure>
+    <figure class="intro__img intro__img--c parallax" data-speed="-4"><img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=900&q=75&auto=format" alt="Chef cooking with fire" loading="lazy"><figcaption>Dark kitchen</figcaption></figure>
+    <div class="intro__facts">
+      <div><b>45 → 200</b><span>orders per day, same codebase</span></div>
+      <div><b>pais · sede · comercio</b><span>multi-country, multi-branch structure from day 1</span></div>
+      <div><b>Next.js PWA + Supabase</b><span>Postgres, Realtime, RLS, Storage</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROLES 3D RING ============ -->
+<section class="roles" id="roles">
+  <div class="wrap roles__head">
+    <p class="eyebrow">02 — Five connected roles</p>
+    <h2 class="h2 split">One live backbone.<br><em>Five</em> points of view.</h2>
+  </div>
+  <div class="ring-stage" id="ringStage">
+    <div class="ring" id="ring">
+      <article class="rcard" style="--i:0"><img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=700&q=70&auto=format" alt="" loading="lazy"><div class="rcard__body"><span>01</span><h3>Customer</h3><p>PWA + Android/iOS. Menu in 3–4 taps, time slots, Yape/Plin, card or cash.</p></div></article>
+      <article class="rcard" style="--i:1"><img src="https://images.unsplash.com/photo-1428515613728-6b4607e44363?w=700&q=70&auto=format" alt="" loading="lazy"><div class="rcard__body"><span>02</span><h3>Kitchen &amp; Packing</h3><p>Live queue by delivery slot, hybrid thermal printing, 1-tap stock control.</p></div></article>
+      <article class="rcard" style="--i:2"><img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?w=700&q=70&auto=format" alt="" loading="lazy"><div class="rcard__body"><span>03</span><h3>Driver / Mototaxi</h3><p>GPS, 1-tap statuses, exact change, wa.me buttons, Yape at door.</p></div></article>
+      <article class="rcard" style="--i:3"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&q=70&auto=format" alt="" loading="lazy"><div class="rcard__body"><span>04</span><h3>Branch Manager</h3><p>Live map, zone batching, cash reconciliation, "Por Facturar", demand.</p></div></article>
+      <article class="rcard" style="--i:4"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=70&auto=format" alt="" loading="lazy"><div class="rcard__body"><span>05</span><h3>Master Admin</h3><p>Every rule, shift, price and brand setting, editable with no code.</p></div></article>
+    </div>
+    <div class="ring-floor"></div>
+  </div>
+  <p class="wrap roles__hint">Scroll to rotate · every section below is <b>interactive</b> and shares one live state, just like the real system.</p>
+</section>
+
+<!-- ============ JOURNEY (pinned horizontal) ============ -->
+<section class="journey" id="journey">
+  <div class="journey__pin">
+    <div class="journey__intro">
+      <p class="eyebrow">03 — The life of one order</p>
+      <h2 class="h2">From tap to <em>doorbell</em>, in five scenes.</h2>
+      <div class="journey__progress"><i id="journeyBar"></i></div>
+    </div>
+    <div class="journey__track" id="journeyTrack">
+      <article class="scene"><div class="scene__img"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=72&auto=format" alt="" loading="lazy"></div><div class="scene__txt"><span class="scene__n">Scene 1 · 07:40</span><h3>Pre-order, paid ahead</h3><p>Rosa picks Ají de gallina for the 12:30 slot. Pre-order window: cash is locked, so she pays with Yape and uploads the screenshot.</p></div></article>
+      <article class="scene"><div class="scene__img"><video muted loop playsinline preload="none" poster="assets/video/kitchen.jpg" data-src="assets/video/kitchen.mp4"></video></div><div class="scene__txt"><span class="scene__n">Scene 2 · 09:00</span><h3>Batch print, then cook in waves</h3><p>The kitchen turns on the TP-250 and taps <b>Imprimir Preventas</b>. Tickets come out sorted by delivery time. Food is plated 45–60 min before each slot, so every order leaves hot.</p></div></article>
+      <article class="scene"><div class="scene__img"><video muted loop playsinline preload="none" poster="assets/video/plating.jpg" data-src="assets/video/plating.mp4"></video></div><div class="scene__txt"><span class="scene__n">Scene 3 · 11:50</span><h3>Live orders print themselves</h3><p>A new order at 11:50 prints within seconds, with no clicks. The last fillet sells, and every combo that uses fillet blocks itself across all apps.</p></div></article>
+      <article class="scene"><div class="scene__img"><video muted loop playsinline preload="none" poster="assets/video/ride.jpg" data-src="assets/video/ride.mp4"></video></div><div class="scene__txt"><span class="scene__n">Scene 4 · 12:18</span><h3>Loaded, on the way, arrived</h3><p>The rider taps "Cargado en mochila" and follows a suggested route through the Norte zone. One tap sends a wa.me message: "I'm at your door."</p></div></article>
+      <article class="scene"><div class="scene__img"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=72&auto=format" alt="" loading="lazy"></div><div class="scene__txt"><span class="scene__n">Scene 5 · 15:00</span><h3>Closing: cash balanced</h3><p>Starting float + cash collected − change given = expected cash, per rider. Yape/Plin audit runs after the shift, never blocking the kitchen.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CUSTOMER APP ============ -->
+<section class="sec sec--light" id="customer">
+  <div class="wrap split-grid">
+    <div class="split-grid__txt">
+      <p class="eyebrow eyebrow--dark">04 — Customer app · PWA + Android + iOS</p>
+      <h2 class="h2 h2--dark split">Order in <em>three taps</em>. The rules apply themselves.</h2>
+      <p class="lead">Try it: add a dish, build a combo, pick a slot, then pay. Drag the <b>Lima time</b> clock (bottom left) to see the payment rules change on their own.</p>
+      <ul class="rules" id="rulesList">
+        <li data-rule="preventa"><b>Pre-order (17:00 → 08:59)</b> Prepaid only: Yape / Plin / card. Cash stays locked.</li>
+        <li data-rule="sched"><b>Scheduled (09:00 → 11:44)</b> Cash on delivery unlocks. Pick a 30-min slot.</li>
+        <li data-rule="fast"><b>Fast + scheduled (11:45 → 14:45)</b> Default delivery is ~30 min, subject to stock.</li>
+        <li data-rule="closed"><b>Closed (14:45 → 16:59)</b> Tomorrow's menu is published at 17:00.</li>
+      </ul>
+      <div class="mini-gallery">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500&q=70&auto=format" alt="" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=500&q=70&auto=format" alt="" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=500&q=70&auto=format" alt="" loading="lazy">
+      </div>
+    </div>
+
+    <div class="device-wrap tilt">
+      <div class="phone" id="custPhone">
+        <div class="phone__notch"></div>
+        <div class="phone__screen app" id="custApp"><!-- rendered by JS --></div>
+      </div>
+      <div class="device-shadow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INVENTORY ============ -->
+<section class="sec" id="inventory">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="eyebrow">05 — Dual inventory engine</p>
+      <h2 class="h2 split">When the fillet runs out, <em>every dish</em> using it locks itself.</h2>
+      <p class="lead lead--light">Two kinds of stock running in real time. <b>Direct stock</b> for single dishes (10 Lomo saltado → order #10 marks it "Agotado"). <b>Shared-ingredient stock</b> for combos: each sale deducts the base and the protein together, in one atomic transaction.</p>
+    </div>
+
+    <div class="inv">
+      <div class="inv__pots" id="invPots"></div>
+      <div class="inv__dishes" id="invDishes"></div>
+    </div>
+    <div class="inv__actions">
+      <button class="btn btn--gold magnetic" id="sell7">Sell Lentils + Fillet until the fillet runs out</button>
+      <button class="btn btn--ghost magnetic" id="invReset">Reset stock</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KITCHEN ============ -->
+<section class="sec sec--kitchen" id="kitchen">
+  <div class="kitchen__bg"><video muted loop playsinline preload="none" poster="assets/video/kitchen.jpg" data-src="assets/video/kitchen.mp4" class="lazyvid"></video></div>
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="eyebrow">06 — Kitchen &amp; packing · Hybrid thermal printing</p>
+      <h2 class="h2 split">Batch in the morning. <em>Automatic</em> all day.</h2>
+      <p class="lead lead--light">Every ticket is a job in a <code>print_jobs</code> queue. A small bridge on an <b>Android tablet</b> (Bluetooth / Wi-Fi) or a <b>PC</b> (USB / LAN) prints it to the Senda TP-250. Try disconnecting the printer: nothing is lost, and jobs wait until it reconnects.</p>
+    </div>
+
+    <div class="tablet tilt-soft">
+      <div class="tablet__bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <b>cocina@sede-lima-norte</b>
+        <span class="tablet__status" id="printerStatus">● Printer online</span>
+      </div>
+      <div class="tablet__body">
+        <div class="kq">
+          <div class="kq__tools">
+            <button class="btn btn--gold btn--sm" id="batchPrint">🖨 Print accumulated pre-orders <span id="batchCount">(0)</span></button>
+            <label class="switch"><input type="checkbox" id="autoPrint" checked><span></span> Auto-print new orders</label>
+            <button class="btn btn--ghost btn--sm" id="simIncoming">+ Simulate incoming order</button>
+          </div>
+          <div class="kq__list" id="kitchenQueue"></div>
+        </div>
+        <div class="printer">
+          <div class="printer__conn">
+            <label>Bridge</label>
+            <select id="bridgeSel">
+              <option value="android-bt">Android tablet · Bluetooth</option>
+              <option value="android-wifi">Android tablet · Wi-Fi (9100)</option>
+              <option value="pc-usb">PC / laptop · USB</option>
+              <option value="pc-lan">PC / laptop · LAN (9100)</option>
+            </select>
+            <button class="btn btn--ghost btn--sm" id="togglePrinter">Disconnect printer</button>
+          </div>
+          <div class="printer__queue" id="jobQueue"></div>
+          <div class="printer__body">
+            <div class="printer__top"><span>SENDA TP-250</span><i class="printer__led" id="printerLed"></i></div>
+            <div class="printer__slot"></div>
+          </div>
+          <div class="printer__out" id="ticketOut"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DRIVER ============ -->
+<section class="sec sec--driver" id="driver">
+  <div class="wrap split-grid split-grid--rev">
+    <div class="device-wrap tilt">
+      <div class="phone phone--dark" id="drvPhone">
+        <div class="phone__notch"></div>
+        <div class="phone__screen app app--dark" id="drvApp"></div>
+      </div>
+      <div class="device-shadow"></div>
+    </div>
+    <div class="split-grid__txt">
+      <p class="eyebrow">07 — Driver / mototaxi app</p>
+      <h2 class="h2 split">One tap per step. <em>Exact change</em>, every time.</h2>
+      <p class="lead lead--light">Prepaid orders are highlighted so they can be handed over at once. For cash orders, the change to carry is calculated at checkout and shown in large text. "Customer is late" measures waiting time. If the customer switches from cash to Yape at the door, the rider records it with a photo, so the cash count stays right.</p>
+      <div class="drv-media">
+        <video class="lazyvid" muted loop playsinline preload="none" poster="assets/video/ride.jpg" data-src="assets/video/ride.mp4"></video>
+        <img src="https://images.unsplash.com/photo-1617347454431-f49d7ff5c3b1?w=700&q=70&auto=format" alt="" loading="lazy">
+      </div>
+      <ul class="ticks">
+        <li>Suggested route by GPS + delivery history, rider can reorder</li>
+        <li>Free wa.me buttons with pre-written messages (no API cost)</li>
+        <li>Rejected at door on cash → customer auto-restricted to prepaid</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANAGER ============ -->
+<section class="sec sec--light" id="manager">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="eyebrow eyebrow--dark">08 — Branch manager panel</p>
+      <h2 class="h2 h2--dark split">The whole branch, <em>live</em>, on one screen.</h2>
+    </div>
+    <div class="panel">
+      <div class="panel__tabs" id="mgrTabs">
+        <button class="on" data-tab="map">Live map &amp; zones</button>
+        <button data-tab="cash">Cash per rider</button>
+        <button data-tab="invoice">To invoice <span class="badge" id="invBadge">0</span></button>
+        <button data-tab="demand">Demand report</button>
+      </div>
+      <div class="panel__body">
+        <div class="tab on" data-pane="map">
+          <div class="map-wrap">
+            <svg class="map" id="map" viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice"></svg>
+            <div class="map-side">
+              <p class="muted">Filter by zone, then assign in bulk to one trip.</p>
+              <div class="zone-btns" id="zoneBtns"></div>
+              <div class="zone-list" id="zoneList"></div>
+              <div class="assign">
+                <select id="assignDrv"></select>
+                <button class="btn btn--dark btn--sm" id="assignBtn">Assign selected</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab" data-pane="cash"><div id="cashPane"></div></div>
+        <div class="tab" data-pane="invoice"><div id="invoicePane"></div></div>
+        <div class="tab" data-pane="demand"><div id="demandPane"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADMIN ============ -->
+<section class="sec" id="admin">
+  <div class="wrap split-grid admin-grid">
+    <div class="split-grid__txt">
+      <p class="eyebrow">09 — Master admin · 100% configurable</p>
+      <h2 class="h2 split">Zero rules <em>hard-coded</em>. Change it here, it changes everywhere.</h2>
+      <p class="lead lead--light">Shifts, hours, pre-order windows, slot capacity per rider, payment methods, card surcharge, bill denominations, and even the brand name and colour. Edit any field and watch the customer app, the kitchen and this page update right away.</p>
+      <div class="admin-photos">
+        <img src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?w=600&q=70&auto=format" alt="" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1556745757-8d76bdb6984b?w=600&q=70&auto=format" alt="" loading="lazy">
+      </div>
+    </div>
+    <div class="admin" id="adminPanel"></div>
+  </div>
+</section>
+
+<!-- ============ ARCHITECTURE ============ -->
+<section class="sec arch" id="arch">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="eyebrow">10 — Architecture built to scale</p>
+      <h2 class="h2 split">Phase 2 is a <em>switch</em>, not a rebuild.</h2>
+    </div>
+    <div class="arch__grid">
+      <div class="stack3d" id="stack3d">
+        <div class="layer" style="--z:4"><b>país</b><span>Peru · PEN · GMT-5 · +51</span></div>
+        <div class="layer" style="--z:3"><b>sede</b><span>Lima Norte · own RUC · radius · Yape/Plin</span></div>
+        <div class="layer" style="--z:2"><b>comercio</b><span>Darkkit · (Phase 2: pollerías, chifas…)</span></div>
+        <div class="layer" style="--z:1"><b>turno</b><span>Breakfast · <i>Lunch ●</i> · Dinner</span></div>
+        <div class="layer layer--core" style="--z:0"><b>pedidos · productos · inventario · cupos · tarifas · liquidaciones</b></div>
+      </div>
+      <div class="arch__cards">
+        <div class="acard"><h4>Next.js PWA</h4><p>One codebase for customer, kitchen, rider, manager and admin. Capacitor builds for Play Store and App Store.</p></div>
+        <div class="acard"><h4>Supabase</h4><p>Postgres + Realtime channels + Row Level Security per role and per branch. Storage for Yape/Plin screenshots.</p></div>
+        <div class="acard"><h4>Atomic engine</h4><p>Stock and slots are reserved inside one Postgres transaction with row locks. Two customers can never get the last fillet.</p></div>
+        <div class="acard"><h4>Print bridge</h4><p>Android app (BT / Wi-Fi) or Windows service (USB / LAN). Same ESC/POS 80 mm template, retries and idempotency keys.</p></div>
+        <pre class="code"><code><span class="c">-- reserve stock + slot atomically</span>
+<span class="k">begin</span>;
+<span class="k">select</span> qty <span class="k">from</span> ingredient_stock
+ <span class="k">where</span> sede_id=$1 <span class="k">and</span> id <span class="k">in</span> ($base,$protein)
+ <span class="k">for update</span>;
+<span class="k">update</span> slots <span class="k">set</span> used = used + 1
+ <span class="k">where</span> id=$slot <span class="k">and</span> used &lt; capacity;
+<span class="k">insert into</span> print_jobs(order_id, idem_key) …;
+<span class="k">commit</span>;</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery" id="gallery">
+  <div class="gallery__row" data-dir="-1">
+    <img src="https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=700&q=70&auto=format" alt="" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=700&q=70&auto=format" alt="" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1626074353765-517a681e40be?w=700&q=70&auto=format" alt="" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700&q=70&auto=format" alt="" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=700&q=70&auto=format" alt="" loading="lazy">
+  </div>
+  <div class="gallery__row" data-dir="1">
+    <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=700&q=70&auto=format" alt="" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=700&q=70&auto=format" alt="" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?w=700&q=70&auto=format" alt="" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700&q=70&auto=format" alt="" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=700&q=70&auto=format" alt="" loading="lazy">
+  </div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="sec sec--light" id="plan">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="eyebrow eyebrow--dark">11 — Phase 1 plan</p>
+      <h2 class="h2 h2--dark split"><em>15 days.</em> $750. 100% yours.</h2>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="tl"><span class="tl__d">Days 1–3</span><h4>UI/UX + database</h4><p>All screens, full schema (país/sede/comercio/turno), roles &amp; auth.</p><b>$150</b></div>
+      <div class="tl"><span class="tl__d">Days 4–7</span><h4>Customer app + checkout</h4><p>Menu, combos, slots &amp; capacity, Yape/Plin, card, cash + change.</p><b>$200</b></div>
+      <div class="tl"><span class="tl__d">Days 8–11</span><h4>Kitchen, printing, driver</h4><p>Live queue, hybrid printing (both bridges), dual inventory, GPS rider app.</p><b>$225</b></div>
+      <div class="tl"><span class="tl__d">Days 12–15</span><h4>Panels, tests, launch</h4><p>Manager &amp; admin panels, cash reconciliation, reports, deployment.</p><b>$175</b></div>
+    </div>
+    <div class="plan__grid">
+      <div class="pcard">
+        <h4>Monthly cloud estimate</h4>
+        <div class="cost"><span>1 branch · ~4,000 orders/mo</span><b>$25–45</b></div>
+        <div class="cost"><span>20 branches · ~80,000 orders/mo</span><b>$100–200</b></div>
+      </div>
+      <div class="pcard">
+        <h4>Ownership</h4>
+        <ul class="ticks ticks--dark">
+          <li>Daily commits to your private GitHub</li>
+          <li>Supabase, hosting &amp; store accounts in your name</li>
+          <li>100% of source code delivered</li>
+        </ul>
+      </div>
+      <div class="pcard pcard--img"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=70&auto=format" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUTRO ============ -->
+<section class="outro">
+  <video class="lazyvid" muted loop playsinline preload="none" poster="assets/video/plating.jpg" data-src="assets/video/plating.mp4"></video>
+  <div class="outro__shade"></div>
+  <div class="wrap outro__in">
+    <p class="eyebrow">Ready when you are</p>
+    <h2 class="outro__title split">Let's serve <em>200</em> lunches a day.</h2>
+    <a href="#top" class="btn btn--gold magnetic">Back to top ↑</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span><b data-brand>Appmas</b> × Darkkit · Interactive Phase 1 prototype by Sara</span>
+    <span class="muted">Demo data only · Photos: Unsplash · Video: Mixkit</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
